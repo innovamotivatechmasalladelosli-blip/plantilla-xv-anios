@@ -111,8 +111,9 @@
     .gallery-preview-card figcaption { display: grid; place-items: center; min-height: 36px; padding: 4px 5px; color: var(--muted); font-size: 8px; letter-spacing: .07em; text-align: center; }
     .gallery-preview-cover { z-index: 2; transform: translate3d(-50%, -50%, 42px); }
     .gallery-preview-reference { z-index: 1; transform: translate3d(15%, -50%, -60px); animation-delay: -2.1s; }
-    .gallery-preview-family { top: auto; left: 4%; bottom: 18px; z-index: 3; display: grid; place-items: center; width: clamp(112px, 13vw, 144px); aspect-ratio: auto; min-height: 54px; padding: 9px 12px; background: rgba(255,254,250,.94); backdrop-filter: blur(12px); transform: translateZ(90px); animation-delay: -4.2s; }
-    .gallery-preview-family figcaption { min-height: 0; padding: 0; color: var(--muted); font: 400 14px/1.2 var(--serif); letter-spacing: 0; }
+    .gallery-preview-family { top: auto; left: 4%; bottom: 18px; z-index: 1; display: grid; grid-template-rows: minmax(0, 1fr) 36px; width: clamp(220px, 27vw, 320px); aspect-ratio: 2 / 3; transform: translateZ(-24px); animation-delay: -4.2s; }
+    .gallery-preview-family-image { display: block; width: 100%; height: 100%; min-height: 0; background: var(--ivory); }
+    .gallery-preview-family figcaption { min-height: 36px; padding: 0; }
     .gallery-preview-copy { max-width: 360px; }
     .gallery-preview-copy p { margin: 12px 0 22px; color: var(--muted); font-size: 13px; }
     .gallery-open-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease; }
@@ -231,8 +232,7 @@
       .gallery-preview-card { width: clamp(210px, 57vw, 240px); }
       .gallery-preview-cover { transform: translate3d(-50%, -50%, 42px); }
       .gallery-preview-reference { width: var(--gallery-side-width); transform: translate3d(calc(-50% + var(--gallery-side-offset)), -50%, -24px); }
-      .gallery-preview-family { top: 50%; left: 50%; bottom: auto; z-index: 1; width: var(--gallery-side-width); aspect-ratio: 3 / 4; min-height: 0; padding: 9px 9px 14px; background: #fff; backdrop-filter: none; transform: translate3d(calc(-50% - var(--gallery-side-offset)), -50%, -24px); }
-      .gallery-preview-family figcaption { place-self: center start; width: calc(50% - 6px); min-height: 0; margin-left: -6px; padding: 0; color: var(--muted); font: 400 10px/1.2 var(--serif); letter-spacing: 0; }
+      .gallery-preview-family { top: 50%; left: 50%; bottom: auto; width: var(--gallery-side-width); transform: translate3d(calc(-50% - var(--gallery-side-offset)), -50%, -24px); }
       .gallery-preview-copy { max-width: none; text-align: center; }
       .gallery-open-button { width: min(100%, 360px); }
       .gallery-dialog-inner { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
@@ -397,7 +397,7 @@
               <img src="assets/quince-referencia-mexico.webp" alt="" width="1440" height="964" loading="lazy" decoding="async">
               <figcaption>Referencia · baile de XV</figcaption>
             </figure>
-            <figure class="gallery-preview-card gallery-preview-family"><figcaption>Foto familiar</figcaption></figure>
+            <figure class="gallery-preview-card gallery-preview-family" aria-hidden="true"><span class="gallery-preview-family-image"></span><figcaption aria-hidden="true"></figcaption></figure>
             <figure class="gallery-preview-card gallery-preview-cover">
               <img src="assets/quince-portada.webp" alt="" width="1028" height="1365" loading="lazy" decoding="async">
               <figcaption>Retrato de la festejada</figcaption>
