@@ -110,10 +110,11 @@
     .gallery-preview-card img { width: 100%; height: 100%; background: var(--ivory); object-fit: contain; }
     .gallery-preview-card figcaption { display: grid; place-items: center; min-height: 36px; padding: 4px 5px; color: var(--muted); font-size: 8px; letter-spacing: .07em; text-align: center; }
     .gallery-preview-cover { z-index: 2; transform: translate3d(-50%, -50%, 42px); }
-    .gallery-preview-reference { z-index: 1; transform: translate3d(15%, -50%, -60px); animation-delay: -2.1s; }
-    .gallery-preview-family { top: auto; left: 4%; bottom: 18px; z-index: 1; display: grid; grid-template-rows: minmax(0, 1fr) 36px; width: clamp(220px, 27vw, 320px); aspect-ratio: 2 / 3; transform: translateZ(-24px); animation-delay: -4.2s; }
-    .gallery-preview-family-image { display: block; width: 100%; height: 100%; min-height: 0; background: var(--ivory); }
-    .gallery-preview-family figcaption { min-height: 36px; padding: 0; }
+    .gallery-preview-empty { display: grid; grid-template-rows: minmax(0, 1fr) 36px; width: clamp(220px, 27vw, 320px); aspect-ratio: 2 / 3; }
+    .gallery-preview-empty-image { display: block; width: 100%; height: 100%; min-height: 0; background: var(--ivory); }
+    .gallery-preview-empty figcaption { min-height: 36px; padding: 0; }
+    .gallery-preview-empty-right { z-index: 1; transform: translate3d(15%, -50%, -60px); animation-delay: -2.1s; }
+    .gallery-preview-family { top: auto; left: 4%; bottom: 18px; z-index: 1; transform: translateZ(-24px); animation-delay: -4.2s; }
     .gallery-preview-copy { max-width: 360px; }
     .gallery-preview-copy p { margin: 12px 0 22px; color: var(--muted); font-size: 13px; }
     .gallery-open-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease; }
@@ -142,8 +143,8 @@
     .carousel-paper > img { width: 100%; height: 100%; min-height: 0; background: #f0ede7; object-fit: contain; }
     .carousel-caption { display: grid; align-content: center; gap: 3px; min-height: 58px; padding: 5px 7px; color: var(--ink); font: 15px/1.15 var(--serif); text-align: center; }
     .carousel-caption small { color: var(--muted); font: 9px/1.35 var(--sans); }
-    .family-text-paper { grid-template-rows: 1fr; place-items: center; padding: 12px; background: linear-gradient(145deg, #faf8f3, #ece7df); }
-    .family-text-label { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font: 400 clamp(21px, 3vw, 29px)/1.2 var(--serif); text-align: center; }
+    .carousel-empty-image { display: block; width: 100%; height: 100%; min-height: 0; background: #f0ede7; }
+    .carousel-empty-caption { min-height: 58px; }
     .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: clamp(12px, 3vw, 28px); width: min(100%, 980px); margin: 0 auto; }
     .gallery-count { color: var(--ink); font: 17px/1 var(--serif); white-space: nowrap; }
     .gallery-progress { height: 2px; overflow: hidden; background: rgba(28,26,24,.14); }
@@ -231,7 +232,7 @@
       .gallery-preview-stage { min-height: 370px; --gallery-side-width: clamp(118px, 33vw, 142px); --gallery-side-offset: clamp(105px, 28.5vw, 120px); }
       .gallery-preview-card { width: clamp(210px, 57vw, 240px); }
       .gallery-preview-cover { transform: translate3d(-50%, -50%, 42px); }
-      .gallery-preview-reference { width: var(--gallery-side-width); transform: translate3d(calc(-50% + var(--gallery-side-offset)), -50%, -24px); }
+      .gallery-preview-empty-right { width: var(--gallery-side-width); transform: translate3d(calc(-50% + var(--gallery-side-offset)), -50%, -24px); }
       .gallery-preview-family { top: 50%; left: 50%; bottom: auto; width: var(--gallery-side-width); transform: translate3d(calc(-50% - var(--gallery-side-offset)), -50%, -24px); }
       .gallery-preview-copy { max-width: none; text-align: center; }
       .gallery-open-button { width: min(100%, 360px); }
@@ -389,15 +390,16 @@
       <div class="wrap">
         <div class="gallery-heading reveal">
           <div><div class="eyebrow">Retratos y recuerdos</div><h2 id="gallery-title">Galería</h2></div>
-          <p>Retratos de la festejada y una imagen de referencia, reunidos en una galería inmersiva.</p>
+          <p>El retrato de la festejada y espacios listos para añadir más recuerdos, reunidos en una galería inmersiva.</p>
         </div>
         <div class="gallery-preview reveal">
           <div class="gallery-preview-stage" aria-hidden="true">
-            <figure class="gallery-preview-card gallery-preview-reference">
-              <img src="assets/quince-referencia-mexico.webp" alt="" width="1440" height="964" loading="lazy" decoding="async">
-              <figcaption>Referencia · baile de XV</figcaption>
+            <figure class="gallery-preview-card gallery-preview-empty gallery-preview-empty-right" aria-hidden="true">
+              <span class="gallery-preview-empty-image"></span><figcaption aria-hidden="true"></figcaption>
             </figure>
-            <figure class="gallery-preview-card gallery-preview-family" aria-hidden="true"><span class="gallery-preview-family-image"></span><figcaption aria-hidden="true"></figcaption></figure>
+            <figure class="gallery-preview-card gallery-preview-empty gallery-preview-family" aria-hidden="true">
+              <span class="gallery-preview-empty-image"></span><figcaption aria-hidden="true"></figcaption>
+            </figure>
             <figure class="gallery-preview-card gallery-preview-cover">
               <img src="assets/quince-portada.webp" alt="" width="1028" height="1365" loading="lazy" decoding="async">
               <figcaption>Retrato de la festejada</figcaption>
@@ -452,7 +454,6 @@
     <div class="footer-credits">
       <p>Fotografía del Templo Expiatorio del Santísimo Sacramento: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA · ficha de la imagen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Imagen adaptada a WebP; la adaptación se comparte bajo la misma licencia.</p>
       <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>.</p>
-      <p>Imagen de referencia para la galería: <a href="https://commons.wikimedia.org/wiki/File:Fiesta_de_quincea%C3%B1era_en_M%C3%A9xico.JPG" target="_blank" rel="noopener noreferrer">Yuritzi Ramírez, «Fiesta de quinceañera en México»</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. No corresponde a la festejada de esta plantilla. Cambios: reducción de dimensiones y conversión a WebP; la adaptación se comparte bajo la misma licencia.</p>
       <p class="footer-template">Plantilla editable · Completa los campos entre corchetes y confirma los datos antes de compartir.</p>
     </div>
   </footer>
@@ -469,11 +470,11 @@
           <button class="carousel-slide" type="button" data-gallery-slide aria-label="Retrato de la festejada" aria-roledescription="diapositiva">
             <span class="carousel-paper"><img src="assets/quince-portada.webp" alt="Retrato de la quinceañera durante una sesión al aire libre" width="1028" height="1365" decoding="async"><span class="carousel-caption">Retrato de la festejada</span></span>
           </button>
-          <button class="carousel-slide" type="button" data-gallery-slide aria-label="Imagen de referencia de un baile de XV; no corresponde a la festejada de esta plantilla" aria-roledescription="diapositiva">
-            <span class="carousel-paper"><img src="assets/quince-referencia-mexico.webp" alt="Imagen de referencia: una quinceañera durante un baile con chambelanes; no es la festejada de esta plantilla" width="1440" height="964" decoding="async"><span class="carousel-caption"><span>Imagen de referencia · no es la festejada</span><small>Yuritzi Ramírez · CC BY-SA 3.0</small></span></span>
+          <button class="carousel-slide text-only-slide" type="button" data-gallery-slide aria-label="Marco vacío para agregar una fotografía" aria-roledescription="diapositiva">
+            <span class="carousel-paper"><span class="carousel-empty-image" aria-hidden="true"></span><span class="carousel-empty-caption" aria-hidden="true"></span></span>
           </button>
-          <button class="carousel-slide text-only-slide" type="button" data-gallery-slide aria-label="Foto familiar" aria-roledescription="diapositiva">
-            <span class="carousel-paper family-text-paper"><span class="family-text-label">Foto familiar</span></span>
+          <button class="carousel-slide text-only-slide" type="button" data-gallery-slide aria-label="Segundo marco vacío para agregar una fotografía" aria-roledescription="diapositiva">
+            <span class="carousel-paper"><span class="carousel-empty-image" aria-hidden="true"></span><span class="carousel-empty-caption" aria-hidden="true"></span></span>
           </button>
         </div>
         <button class="gallery-control" id="gallery-next" type="button" aria-label="Foto siguiente" aria-keyshortcuts="ArrowRight">›</button>
@@ -481,7 +482,7 @@
       <footer class="gallery-dialog-footer">
         <div class="gallery-count" role="status" aria-live="polite"><span id="carousel-current">01</span><span aria-hidden="true"> / </span><span id="carousel-total">03</span></div>
         <div class="gallery-progress" id="gallery-progress" role="progressbar" aria-label="Progreso de la galería" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span id="gallery-progress-bar"></span></div>
-        <p class="gallery-help" id="gallery-dialog-description">Desliza o usa ← → · toca la tarjeta central para ampliar · Esc para cerrar</p>
+        <p class="gallery-help" id="gallery-dialog-description">Desliza o usa ← → · toca el retrato para ampliarlo · Esc para cerrar</p>
       </footer>
     </div>
   </dialog>
