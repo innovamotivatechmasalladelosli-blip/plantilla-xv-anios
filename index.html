@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191816">
+  <meta name="description" content="Plantilla editorial y editable para una celebración de XV años en Guadalajara.">
+  <meta property="og:title" content="Mis XV años · Invitación">
+  <meta property="og:description" content="Una celebración para compartir una nueva etapa.">
+  <meta property="og:image" content="assets/quince-portada.webp">
+  <title>Mis XV años · Invitación</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ivory: #f2eee6;
+      --paper: #fbf9f5;
+      --ink: #1c1a18;
+      --muted: #6e6961;
+      --line: #d9d2c7;
+      --white: #fffefa;
+      --bronze: #a58a5d;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ivory); }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.6 var(--sans); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--bronze); outline-offset: 4px; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .hero { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; background: #22201d; color: var(--white); }
+    .hero-backdrop, .hero-photo, .hero-shade { position: absolute; inset: 0; }
+    .hero-backdrop { z-index: -3; overflow: hidden; background: #24211e; }
+    .hero-backdrop img { width: 100%; height: 100%; object-fit: cover; filter: blur(22px) brightness(.42); transform: scale(1.09); }
+    .hero-photo { z-index: -2; width: 100%; height: 100%; object-fit: contain; object-position: 82% center; }
+    .hero-shade { z-index: -1; background: linear-gradient(90deg, rgba(13,13,12,.77) 0%, rgba(13,13,12,.55) 33%, rgba(13,13,12,.12) 70%, rgba(13,13,12,.08) 100%), linear-gradient(0deg, rgba(13,13,12,.66) 0%, rgba(13,13,12,.12) 36%, transparent 68%); }
+    .hero-header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 22px; width: min(var(--content), calc(100% - 64px)); margin-inline: auto; padding-top: max(26px, env(safe-area-inset-top)); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--white); font: 17px/1 var(--serif); text-decoration: none; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.66); border-radius: 50%; font: 10px/1 var(--sans); letter-spacing: .08em; }
+    .brand-copy { color: rgba(255,255,255,.84); }
+    .hero-nav { display: flex; align-items: center; gap: clamp(15px, 2.8vw, 32px); }
+    .hero-nav a { color: rgba(255,255,255,.9); font-size: 9px; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; transition: opacity .2s ease; }
+    .hero-nav a:hover { opacity: .65; }
+    .hero-content { position: absolute; z-index: 1; left: max(32px, calc((100% - var(--content)) / 2)); bottom: max(40px, calc(36px + env(safe-area-inset-bottom))); width: min(520px, calc(100% - 64px)); }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.78); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .hero-kicker::before { width: 24px; height: 1px; background: rgba(255,255,255,.7); content: ""; }
+    .hero h1 { max-width: 620px; margin: 14px 0 0; font: 400 clamp(58px, 8vw, 102px)/.9 var(--serif); letter-spacing: -.06em; }
+    .hero h1 span { display: block; }
+    .hero-subtitle { margin: 17px 0 0; color: rgba(255,255,255,.88); font: 17px/1.45 var(--serif); }
+    .hero-date { margin: 13px 0 0; color: rgba(255,255,255,.78); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .hero-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: rgba(255,255,255,.88); font-size: 9px; letter-spacing: .16em; text-decoration: none; text-transform: uppercase; }
+    .hero-link span { font-size: 16px; transition: transform .2s ease; }
+    .hero-link:hover span { transform: translateY(3px); }
+
+    .intro { position: relative; padding: 88px 24px 92px; overflow: hidden; background: var(--paper); text-align: center; }
+    .intro::after { position: absolute; right: max(5vw, calc((100% - 1240px) / 2)); bottom: -76px; color: rgba(165,138,93,.07); content: "XV"; font: 300 260px/.8 var(--serif); letter-spacing: -.1em; pointer-events: none; }
+    .intro-inner { position: relative; z-index: 1; max-width: 700px; margin-inline: auto; }
+    .intro h2, .section-heading h2, .family-heading h2, .gallery-heading h2, .rsvp-copy h2 { margin: 12px 0; font: 400 clamp(36px, 5vw, 56px)/1.06 var(--serif); letter-spacing: -.045em; }
+    .intro p { max-width: 590px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+    .intro-rule { width: 38px; height: 1px; margin: 28px auto 0; background: var(--bronze); }
+
+    .details { padding-block: 84px 96px; }
+    .section-heading { margin-bottom: 34px; text-align: center; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-bottom: 76px; border: 1px solid var(--line); background: var(--line); }
+    .timeline-item { min-width: 0; padding: 25px clamp(18px, 3vw, 34px) 27px; background: var(--paper); }
+    .timeline-index { color: var(--bronze); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .timeline-item h3 { margin: 10px 0 3px; font: 400 23px/1.15 var(--serif); }
+    .timeline-time { display: block; margin-bottom: 7px; color: var(--muted); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .places-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .places-heading h3 { margin: 5px 0 0; font: 400 clamp(30px, 4vw, 42px)/1.08 var(--serif); letter-spacing: -.04em; }
+    .places-heading p { max-width: 300px; margin: 0; color: var(--muted); font-size: 12px; }
+    .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .place { min-width: 0; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+    .place-photo { margin: 0; background: #e7e1d7; }
+    .place-photo img { width: 100%; height: auto; object-fit: contain; }
+    .photo-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; border-top: 1px solid rgba(28,26,24,.1); color: var(--muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .place-copy { padding: 23px 25px 25px; }
+    .place-kind { color: var(--bronze); font-size: 9px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
+    .place h4 { margin: 8px 0 10px; font: 400 25px/1.2 var(--serif); letter-spacing: -.025em; }
+    .place address { color: var(--muted); font-size: 13px; font-style: normal; }
+    .map-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; color: var(--ink); font-size: 9px; font-weight: 650; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .map-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .map-link span { color: var(--bronze); font-size: 14px; }
+
+    .family-section { padding-block: 86px 92px; background: #e9e4db; }
+    .family-heading { max-width: 600px; margin: 0 auto 34px; text-align: center; }
+    .family-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(860px, 100%); margin-inline: auto; }
+    .family-card { min-height: 150px; padding: 24px 27px; background: rgba(255,254,250,.76); border: 1px solid var(--line); }
+    .family-card-label { display: block; color: var(--bronze); font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+    .family-card h3 { margin: 10px 0 0; font: 400 clamp(22px, 3vw, 29px)/1.2 var(--serif); }
+    .family-names { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; color: var(--muted); font-size: 13px; }
+    .family-card.godparents { grid-column: 1 / -1; min-height: 120px; text-align: center; }
+
+    .gallery { padding-block: 84px 96px; background: var(--paper); }
+    .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .gallery-heading h2 { margin-bottom: 0; }
+    .gallery-heading p { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .gallery-card { min-width: 0; margin: 0; background: var(--ivory); border: 1px solid var(--line); }
+    .gallery-card img { width: 100%; height: auto; object-fit: contain; }
+    .gallery-card figcaption { padding: 12px 15px 14px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .gallery-slot { display: flex; flex-direction: column; justify-content: space-between; min-height: 270px; aspect-ratio: 3 / 4; padding: 18px; background: linear-gradient(145deg, #f3f0e9, #e7e1d7); border: 1px solid var(--line); }
+    .slot-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .slot-plus { display: grid; place-items: center; width: 42px; height: 42px; margin: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 25px/1 var(--sans); }
+    .gallery-slot figcaption { font: 400 21px/1.15 var(--serif); }
+    .gallery-slot small { display: block; margin-top: 7px; color: var(--muted); font: 11px/1.5 var(--sans); }
+
+    .rsvp-section { padding-block: 86px 92px; background: #1b1a18; color: var(--white); }
+    .rsvp-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(35px, 8vw, 100px); }
+    .rsvp-copy .eyebrow { color: #d0bea0; }
+    .rsvp-copy p { max-width: 390px; color: rgba(255,255,255,.73); font-size: 13px; }
+    .rsvp-deadline { margin-top: 23px; font-size: 10px !important; letter-spacing: .11em; text-transform: uppercase; }
+    .rsvp-form { padding: clamp(22px, 4vw, 36px); background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.18); }
+    .rsvp-form fieldset { margin: 0; padding: 0; border: 0; }
+    .rsvp-form legend, .guest-label { margin-bottom: 12px; color: rgba(255,255,255,.83); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .rsvp-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+    .rsvp-option { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.26); color: rgba(255,255,255,.9); font-size: 12px; cursor: pointer; }
+    .rsvp-option input { accent-color: #c2a778; }
+    .guest-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-block: 16px; border-top: 1px solid rgba(255,255,255,.15); border-bottom: 1px solid rgba(255,255,255,.15); }
+    .guest-stepper { display: inline-flex; align-items: center; gap: 15px; }
+    .stepper-button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: transparent; color: var(--white); font-size: 19px; cursor: pointer; }
+    .stepper-button:disabled { opacity: .38; cursor: not-allowed; }
+    .guest-count { min-width: 24px; color: var(--white); font: 25px/1 var(--serif); text-align: center; }
+    .rsvp-submit { width: 100%; min-height: 48px; margin-top: 19px; border: 0; background: var(--white); color: var(--ink); font: 650 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+    .rsvp-submit:hover { transform: translateY(-2px); background: #e8ddcb; }
+    .rsvp-note, .rsvp-status { color: rgba(255,255,255,.67); font-size: 11px; }
+    .rsvp-note { margin: 14px 0 0; }
+    .rsvp-status { min-height: 1.5em; margin: 10px 0 0; color: #e6d5b8; }
+
+    .footer { padding-block: 30px 38px; background: var(--ivory); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+    .footer-brand { color: var(--ink); font: 20px/1 var(--serif); text-decoration: none; }
+    .footer-note { margin: 0; color: var(--muted); font-size: 11px; }
+    .footer-credits { width: min(var(--content), calc(100% - 48px)); margin: 18px auto 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .footer-credits p { margin: 7px 0; }
+    .footer-credits a { text-underline-offset: 3px; }
+    .footer-template { margin: 15px 0 0; color: var(--muted); font-size: 9px; letter-spacing: .08em; text-align: center; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.72,.18,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @keyframes slow-arrival { from { opacity: .65; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-content { animation: slow-arrival .85s cubic-bezier(.2,.72,.18,1) both; }
+
+    @media (max-width: 760px) {
+      .wrap, .footer-credits { width: min(100% - 36px, 560px); }
+      .hero { min-height: 720px; }
+      .hero-photo { object-position: center top; }
+      .hero-shade { background: linear-gradient(0deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.57) 34%, rgba(10,10,10,.12) 64%, rgba(10,10,10,.08) 100%); }
+      .hero-header { width: calc(100% - 36px); gap: 12px; padding-top: max(20px, env(safe-area-inset-top)); }
+      .brand { gap: 7px; font-size: 15px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .hero-nav { gap: clamp(10px, 3.5vw, 18px); }
+      .hero-nav a { font-size: 8px; letter-spacing: .09em; }
+      .hero-content { left: 22px; bottom: max(28px, calc(28px + env(safe-area-inset-bottom))); width: calc(100% - 44px); }
+      .hero h1 { font-size: clamp(52px, 13.4vw, 76px); }
+      .hero-subtitle { max-width: 330px; font-size: 15px; }
+      .hero-date { max-width: 290px; font-size: 9px; line-height: 1.6; }
+      .intro { padding: 70px 22px 76px; }
+      .intro::after { right: -10px; bottom: -40px; font-size: 190px; }
+      .details { padding-block: 68px 76px; }
+      .timeline { grid-template-columns: 1fr; margin-bottom: 56px; }
+      .timeline-item { display: grid; grid-template-columns: 44px minmax(0,1fr); column-gap: 12px; padding: 18px 20px; }
+      .timeline-index { grid-row: span 3; padding-top: 4px; }
+      .timeline-item h3 { margin-top: 0; }
+      .timeline-time { margin-bottom: 5px; }
+      .places-heading { display: block; margin-bottom: 20px; }
+      .places-heading p { margin-top: 8px; }
+      .places { grid-template-columns: 1fr; gap: 16px; }
+      .place-copy { padding: 20px 20px 23px; }
+      .place h4 { font-size: 23px; }
+      .family-section { padding-block: 68px 74px; }
+      .family-grid { grid-template-columns: 1fr; }
+      .family-card.godparents { grid-column: auto; }
+      .gallery { padding-block: 68px 76px; }
+      .gallery-heading { display: block; }
+      .gallery-heading p { margin-top: 10px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 13px; width: min(100%, 460px); margin-inline: auto; }
+      .gallery-slot { min-height: 220px; }
+      .rsvp-section { padding-block: 70px 76px; }
+      .rsvp-layout { grid-template-columns: 1fr; gap: 28px; }
+      .footer-top { align-items: flex-start; flex-direction: column; gap: 9px; }
+    }
+    @media (max-width: 380px) {
+      .hero-header { width: calc(100% - 28px); }
+      .brand-copy { display: none; }
+      .hero-nav { gap: 9px; }
+      .hero-nav a { font-size: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"><img src="assets/quince-portada.webp" alt=""></div>
+      <img class="hero-photo" src="assets/quince-portada.webp" alt="Retrato de la quinceañera con vestido azul al aire libre; fotografía completa, sin recorte" width="1028" height="1365" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <header class="hero-header">
+        <a class="brand" href="#inicio" aria-label="Volver al inicio">
+          <span class="brand-mark" aria-hidden="true">XV</span><span class="brand-copy">Invitación</span>
+        </a>
+        <nav class="hero-nav" aria-label="Navegación principal">
+          <a href="#programa">Programa</a>
+          <a href="#familia">Familia</a>
+          <a href="#fotos">Fotos</a>
+          <a href="#rsvp">RSVP</a>
+        </nav>
+      </header>
+      <div class="hero-content">
+        <div class="hero-kicker">Una celebración · XV años</div>
+        <h1 id="hero-title"><span>Nombre de la</span><span>quinceañera</span></h1>
+        <p class="hero-subtitle">Te invito a celebrar conmigo una nueva etapa.</p>
+        <p class="hero-date">Fecha por confirmar · Guadalajara, Jalisco</p>
+        <a class="hero-link" href="#celebracion">Descubre la invitación <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="intro reveal" id="celebracion" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <div class="eyebrow">Un nuevo capítulo</div>
+        <h2 id="intro-title">Quince años, una nueva etapa</h2>
+        <p>Me hace ilusión compartir contigo esta celebración. Acompáñame a vivir un día especial junto a mi familia y las personas que quiero.</p>
+        <div class="intro-rule" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="wrap details" id="programa" aria-labelledby="program-title">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Guadalajara · Jalisco</div>
+        <h2 id="program-title">El programa</h2>
+        <p>Fecha por confirmar · Horarios editables</p>
+      </div>
+      <div class="timeline reveal" aria-label="Cronología editable de la celebración">
+        <article class="timeline-item">
+          <div class="timeline-index">01</div>
+          <span class="timeline-time">Hora por confirmar</span>
+          <h3>Ceremonia</h3>
+          <p>Templo Expiatorio del Santísimo Sacramento</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-index">02</div>
+          <span class="timeline-time">Hora por confirmar</span>
+          <h3>Recepción</h3>
+          <p>Salón Cuatro Estaciones</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-index">03</div>
+          <span class="timeline-time">Agregar horario</span>
+          <h3>Momento especial</h3>
+          <p>[Agrega aquí el momento elegido por la festejada]</p>
+        </article>
+      </div>
+
+      <div class="places-heading reveal">
+        <div><div class="eyebrow">Ceremonia y recepción</div><h3>Los lugares</h3></div>
+        <p>Lugares de ejemplo para Guadalajara; confirma o sustituye antes de compartir.</p>
+      </div>
+      <div class="places">
+        <article class="place reveal">
+          <figure class="place-photo">
+            <img src="assets/templo-expiatorio.webp" alt="Vista nocturna del Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1067" height="1600" loading="lazy" decoding="async">
+            <figcaption class="photo-caption"><span>Guadalajara · Jalisco</span><span>01 / Ceremonia</span></figcaption>
+          </figure>
+          <div class="place-copy">
+            <div class="place-kind">Ceremonia · Hora por confirmar</div>
+            <h4>Templo Expiatorio del Santísimo Sacramento</h4>
+            <address>C. Manuel López Cotilla 935, Col. Americana,<br>C. P. 44160, Guadalajara, Jalisco.</address>
+            <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Templo%20Expiatorio%20del%20Sant%C3%ADsimo%20Sacramento%2C%20C.%20Manuel%20L%C3%B3pez%20Cotilla%20935%2C%20Col.%20Americana%2C%2044160%20Guadalajara%2C%20Jalisco" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="place reveal">
+          <figure class="place-photo">
+            <img src="assets/salon-exterior.webp" alt="Vista exterior del Salón Cuatro Estaciones en Quinta Real Guadalajara" width="1059" height="1347" loading="lazy" decoding="async">
+            <figcaption class="photo-caption"><span>Vista exterior</span><span>02 / Recepción</span></figcaption>
+          </figure>
+          <div class="place-copy">
+            <div class="place-kind">Recepción · Hora por confirmar</div>
+            <h4>Salón Cuatro Estaciones</h4>
+            <address>Quinta Real Guadalajara<br>Av. México 2727, Vallarta Norte,<br>C. P. 44690, Guadalajara, Jalisco.</address>
+            <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sal%C3%B3n%20Cuatro%20Estaciones%2C%20Quinta%20Real%20Guadalajara%2C%20Av.%20M%C3%A9xico%202727%2C%20Vallarta%20Norte%2C%2044690%20Guadalajara%2C%20Jalisco" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="family-section" id="familia" aria-labelledby="family-title">
+      <div class="wrap">
+        <div class="family-heading reveal">
+          <div class="eyebrow">Con quienes me han acompañado</div>
+          <h2 id="family-title">Mi familia</h2>
+          <p>Con el cariño de mis papás y padrinos.</p>
+        </div>
+        <div class="family-grid">
+          <article class="family-card reveal">
+            <span class="family-card-label">Mamá</span>
+            <h3>[Nombre de mamá]</h3>
+          </article>
+          <article class="family-card reveal">
+            <span class="family-card-label">Papá</span>
+            <h3>[Nombre de papá]</h3>
+          </article>
+          <article class="family-card godparents reveal">
+            <span class="family-card-label">Padrinos</span>
+            <h3>[Nombres de padrinos]</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="fotos" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="gallery-heading reveal">
+          <div><div class="eyebrow">Retratos y recuerdos</div><h2 id="gallery-title">Galería</h2></div>
+          <p>La portada se incluye como primer retrato. Sustituye las tarjetas vacías por imágenes autorizadas de la sesión.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card reveal">
+            <img src="assets/quince-portada.webp" alt="Retrato de la quinceañera durante una sesión al aire libre" width="1028" height="1365" loading="lazy" decoding="async">
+            <figcaption>Retrato de la festejada</figcaption>
+          </figure>
+          <figure class="gallery-slot reveal">
+            <div class="slot-top"><span>02</span><span>Sesión</span></div>
+            <div class="slot-plus" aria-hidden="true">+</div>
+            <figcaption>Agregar fotografía<small>Reemplaza este espacio con una imagen autorizada.</small></figcaption>
+          </figure>
+          <figure class="gallery-slot reveal">
+            <div class="slot-top"><span>03</span><span>Recuerdo</span></div>
+            <div class="slot-plus" aria-hidden="true">+</div>
+            <figcaption>Agregar fotografía<small>Reemplaza este espacio con una imagen autorizada.</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="wrap rsvp-layout">
+        <div class="rsvp-copy reveal">
+          <div class="eyebrow">Respuesta de asistencia</div>
+          <h2 id="rsvp-title">¿Nos acompañas?</h2>
+          <p>Me encantará compartir esta fecha contigo.</p>
+          <p class="rsvp-deadline">Fecha límite · [Agregar fecha]</p>
+        </div>
+        <form class="rsvp-form reveal" id="rsvp-form">
+          <fieldset>
+            <legend>Selecciona una respuesta</legend>
+            <div class="rsvp-options">
+              <label class="rsvp-option"><input type="radio" name="attendance" value="yes" required> Sí, asistiré</label>
+              <label class="rsvp-option"><input type="radio" name="attendance" value="no"> No podré asistir</label>
+            </div>
+          </fieldset>
+          <div class="guest-row">
+            <span class="guest-label" id="guest-label">Personas que asistirán</span>
+            <div class="guest-stepper" role="group" aria-labelledby="guest-label">
+              <button class="stepper-button" id="guest-minus" type="button" aria-label="Restar una persona">−</button>
+              <output class="guest-count" id="guest-count" aria-live="polite">1</output>
+              <button class="stepper-button" id="guest-plus" type="button" aria-label="Agregar una persona">+</button>
+            </div>
+          </div>
+          <button class="rsvp-submit" type="submit">Enviar respuesta de muestra</button>
+          <p class="rsvp-note">Maqueta de ejemplo: no envía ni guarda respuestas.</p>
+          <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <a class="footer-brand" href="#inicio">XV · Invitación</a>
+      <p class="footer-note">Una celebración para recordar.</p>
+    </div>
+    <div class="footer-credits">
+      <p>Fotografía del Templo Expiatorio del Santísimo Sacramento: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA · ficha de la imagen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Imagen adaptada a WebP; la adaptación se comparte bajo la misma licencia.</p>
+      <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>. La imagen mostrada es una vista exterior.</p>
+      <p class="footer-template">Plantilla editable · Completa los campos entre corchetes y confirma los datos antes de compartir.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+      }
+
+      const form = document.getElementById('rsvp-form');
+      const status = document.getElementById('rsvp-status');
+      const countOutput = document.getElementById('guest-count');
+      const minus = document.getElementById('guest-minus');
+      const plus = document.getElementById('guest-plus');
+      let count = 1;
+      const renderCount = () => {
+        countOutput.value = String(count);
+        countOutput.textContent = String(count);
+        minus.disabled = count <= 1;
+      };
+      minus.addEventListener('click', () => { count = Math.max(1, count - 1); renderCount(); });
+      plus.addEventListener('click', () => { count += 1; renderCount(); });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        status.textContent = 'Esta maqueta no envía ni guarda respuestas.';
+      });
+    })();
+  </script>
+</body>
+</html>
