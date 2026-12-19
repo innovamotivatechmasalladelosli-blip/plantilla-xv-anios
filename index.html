@@ -100,19 +100,64 @@
     .family-names { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; color: var(--muted); font-size: 13px; }
     .family-card.godparents { grid-column: 1 / -1; min-height: 120px; text-align: center; }
 
-    .gallery { padding-block: 84px 96px; background: var(--paper); }
+    .gallery { padding-block: 84px 96px; overflow: hidden; background: var(--paper); }
     .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
     .gallery-heading h2 { margin-bottom: 0; }
     .gallery-heading p { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-    .gallery-card { min-width: 0; margin: 0; background: var(--ivory); border: 1px solid var(--line); }
-    .gallery-card img { width: 100%; height: auto; object-fit: contain; }
-    .gallery-card figcaption { padding: 12px 15px 14px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-    .gallery-slot { display: flex; flex-direction: column; justify-content: space-between; min-height: 270px; aspect-ratio: 3 / 4; padding: 18px; background: linear-gradient(145deg, #f3f0e9, #e7e1d7); border: 1px solid var(--line); }
-    .slot-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
-    .slot-plus { display: grid; place-items: center; width: 42px; height: 42px; margin: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 25px/1 var(--sans); }
-    .gallery-slot figcaption { font: 400 21px/1.15 var(--serif); }
-    .gallery-slot small { display: block; margin-top: 7px; color: var(--muted); font: 11px/1.5 var(--sans); }
+    .gallery-preview { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(230px, .75fr); align-items: center; gap: clamp(24px, 5vw, 66px); padding: clamp(20px, 3.5vw, 40px); border: 1px solid var(--line); background: linear-gradient(135deg, #fbf9f5, #eee9df); }
+    .gallery-preview-stage { position: relative; min-height: clamp(290px, 35vw, 430px); perspective: 1200px; transform-style: preserve-3d; }
+    .gallery-preview-card { position: absolute; top: 50%; left: 50%; width: clamp(190px, 24vw, 280px); aspect-ratio: 3 / 4; margin: 0; padding: 9px 9px 39px; border: 1px solid rgba(217,210,199,.9); background: #fff; box-shadow: 0 24px 58px rgba(39,34,27,.16), 0 5px 16px rgba(39,34,27,.09); transform-style: preserve-3d; animation: photo-suspend 7.4s ease-in-out infinite; }
+    .gallery-preview-card img { width: 100%; height: 100%; background: var(--ivory); object-fit: contain; }
+    .gallery-preview-card figcaption { display: grid; place-items: center; min-height: 36px; padding: 4px 5px; color: var(--muted); font-size: 8px; letter-spacing: .07em; text-align: center; }
+    .gallery-preview-cover { transform: translate3d(-43%, -50%, 50px) rotateY(5deg) rotateZ(-3deg); }
+    .gallery-preview-reference { transform: translate3d(38%, -50%, -100px) rotateY(-19deg) rotateZ(8deg); animation-delay: -2.1s; }
+    .gallery-preview-empty { display: grid; place-content: center; gap: 8px; color: var(--muted); text-align: center; transform: translate3d(-72%, -49%, -175px) rotateY(24deg) rotateZ(-9deg); background: linear-gradient(145deg, #f8f6f0, #ece7dd); animation-delay: -4s; }
+    .preview-empty-symbol { display: grid; place-items: center; width: 42px; height: 42px; margin-inline: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 24px/1 var(--sans); }
+    .gallery-preview-empty span:last-child { font: 14px/1.2 var(--serif); color: var(--ink); }
+    .gallery-preview-copy { max-width: 360px; }
+    .gallery-preview-copy p { margin: 12px 0 22px; color: var(--muted); font-size: 13px; }
+    .gallery-open-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+    .gallery-open-button:hover { transform: translateY(-2px); background: #36322c; }
+
+    .gallery-dialog, .photo-dialog { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; color: var(--ink); }
+    .gallery-dialog { background: #f8f7f3; }
+    .gallery-dialog::backdrop { background: rgba(23,22,20,.44); backdrop-filter: blur(18px); }
+    .gallery-dialog[open], .photo-dialog[open] { display: block; }
+    .gallery-dialog-inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 100%; height: 100%; padding: clamp(15px, 2.6vw, 32px); background: radial-gradient(circle at 50% 36%, #fff 0, #f7f6f2 58%, #efede7 100%); }
+    .gallery-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .gallery-dialog-kicker { color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .18em; text-transform: uppercase; }
+    .gallery-dialog-title { margin: 3px 0 0; font: 400 clamp(24px, 4vw, 36px)/1 var(--serif); letter-spacing: -.04em; }
+    .gallery-close, .photo-close { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(28,26,24,.18); border-radius: 50%; background: rgba(255,255,255,.58); color: var(--ink); font: 300 25px/1 var(--sans); cursor: pointer; backdrop-filter: blur(18px); box-shadow: 0 8px 24px rgba(39,34,27,.09); }
+    .gallery-stage-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: clamp(4px, 1.5vw, 22px); width: min(100%, 1440px); min-height: 0; margin: 0 auto; }
+    .gallery-control { z-index: 20; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(28,26,24,.16); border-radius: 50%; background: rgba(255,255,255,.58); color: var(--ink); font: 300 22px/1 var(--sans); cursor: pointer; backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(39,34,27,.08); transition: transform .2s ease, background .2s ease; }
+    .gallery-control:hover { transform: scale(1.05); background: #fff; }
+    .carousel-stage { position: relative; width: 100%; height: min(73vh, 800px); height: min(73dvh, 800px); perspective: 1600px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
+    .carousel-slide { position: absolute; top: 50%; left: 50%; display: block; width: min(38vw, 440px); aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; opacity: 0; visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.72,.18,1), opacity .6s ease, filter .6s ease, visibility .6s ease; }
+    .carousel-slide.is-visible { visibility: visible; }
+    .carousel-slide.is-active { cursor: zoom-in; }
+    .carousel-paper { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) minmax(58px, auto); width: 100%; height: 100%; padding: 10px 10px 0; overflow: hidden; border: 1px solid rgba(217,210,199,.8); border-radius: 4px; background: #fff; box-shadow: 0 30px 90px rgba(39,34,27,.16), 0 6px 20px rgba(39,34,27,.1); transform: translateZ(18px); animation: photo-suspend 7.6s ease-in-out infinite; }
+    .carousel-slide:nth-child(2) .carousel-paper { animation-delay: -2.1s; }
+    .carousel-slide:nth-child(3) .carousel-paper { animation-delay: -4.2s; }
+    .carousel-paper > img { width: 100%; height: 100%; min-height: 0; background: #f0ede7; object-fit: contain; }
+    .carousel-caption { display: grid; align-content: center; gap: 3px; min-height: 58px; padding: 5px 7px; color: var(--ink); font: 15px/1.15 var(--serif); text-align: center; }
+    .carousel-caption small { color: var(--muted); font: 9px/1.35 var(--sans); }
+    .carousel-placeholder { display: grid; place-content: center; gap: 13px; width: 100%; height: 100%; background: linear-gradient(145deg, #f6f3ec, #e8e2d7); text-align: center; }
+    .placeholder-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-inline: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 30px/1 var(--sans); }
+    .carousel-placeholder strong { color: var(--ink); font: 400 21px/1.15 var(--serif); }
+    .carousel-placeholder small { color: var(--muted); font: 11px/1.5 var(--sans); }
+    .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: clamp(12px, 3vw, 28px); width: min(100%, 980px); margin: 0 auto; }
+    .gallery-count { color: var(--ink); font: 17px/1 var(--serif); white-space: nowrap; }
+    .gallery-progress { height: 2px; overflow: hidden; background: rgba(28,26,24,.14); }
+    .gallery-progress span { display: block; width: 33.33%; height: 100%; background: var(--bronze); transition: width .55s ease; }
+    .gallery-help { margin: 0; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .photo-dialog { background: rgba(255,255,255,.7); }
+    .photo-dialog::backdrop { background: rgba(255,255,255,.48); backdrop-filter: blur(24px); }
+    .photo-dialog-shell { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: clamp(22px, 4vw, 56px); }
+    .photo-dialog-shell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 28px 90px rgba(24,22,19,.18); }
+    .photo-close { position: absolute; z-index: 2; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); }
+    @keyframes photo-suspend { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+    @keyframes gallery-open { from { opacity: 0; transform: translateY(8px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .gallery-dialog[open] .gallery-dialog-inner { animation: gallery-open .42s ease-out both; }
 
     .rsvp-section { padding-block: 86px 92px; background: #1b1a18; color: var(--white); }
     .rsvp-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(35px, 8vw, 100px); }
@@ -183,8 +228,26 @@
       .gallery { padding-block: 68px 76px; }
       .gallery-heading { display: block; }
       .gallery-heading p { margin-top: 10px; }
-      .gallery-grid { grid-template-columns: 1fr; gap: 13px; width: min(100%, 460px); margin-inline: auto; }
-      .gallery-slot { min-height: 220px; }
+      .gallery-preview { grid-template-columns: 1fr; gap: 8px; padding: 15px; }
+      .gallery-preview-stage { min-height: 300px; }
+      .gallery-preview-card { width: clamp(170px, 52vw, 220px); }
+      .gallery-preview-cover { transform: translate3d(-35%, -50%, 50px) rotateY(5deg) rotateZ(-3deg); }
+      .gallery-preview-reference { transform: translate3d(28%, -50%, -100px) rotateY(-19deg) rotateZ(8deg); }
+      .gallery-preview-empty { transform: translate3d(-68%, -49%, -175px) rotateY(24deg) rotateZ(-9deg); }
+      .gallery-preview-copy { max-width: none; text-align: center; }
+      .gallery-open-button { width: min(100%, 360px); }
+      .gallery-dialog-inner { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+      .gallery-dialog-header { gap: 10px; }
+      .gallery-dialog-title { font-size: 27px; }
+      .gallery-close { width: 44px; height: 44px; }
+      .gallery-stage-row { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 2px; }
+      .gallery-control { width: 36px; height: 40px; border-radius: 12px; font-size: 18px; }
+      .carousel-stage { height: min(69vh, 620px); height: min(69dvh, 620px); }
+      .carousel-slide { width: min(68vw, 350px); }
+      .gallery-dialog-footer { grid-template-columns: auto minmax(100px, 1fr); gap: 10px 16px; }
+      .gallery-help { grid-column: 1 / -1; white-space: normal; text-align: center; line-height: 1.4; }
+      .photo-dialog-shell { padding: 18px; }
+      .photo-close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
       .rsvp-section { padding-block: 70px 76px; }
       .rsvp-layout { grid-template-columns: 1fr; gap: 28px; }
       .footer-top { align-items: flex-start; flex-direction: column; gap: 9px; }
@@ -199,6 +262,11 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; }
+      .gallery-preview-card, .carousel-paper { animation: none !important; }
+      .gallery-preview-card { transition: none !important; }
+      .gallery-dialog[open] .gallery-dialog-inner { animation: none !important; }
+      .carousel-slide { transition: none !important; }
+      .carousel-slide:not(.is-active) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
     }
   </style>
 </head>
@@ -239,7 +307,7 @@
 
     <section class="wrap details" id="programa" aria-labelledby="program-title">
       <div class="section-heading reveal">
-        <div class="eyebrow">Guadalajara · Jalisco</div>
+        <div class="eyebrow">La celebración</div>
         <h2 id="program-title">El programa</h2>
         <p>Fecha por confirmar · Horarios editables</p>
       </div>
@@ -272,7 +340,6 @@
         <article class="place reveal">
           <figure class="place-photo">
             <img src="assets/templo-expiatorio.webp" alt="Vista nocturna del Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1067" height="1600" loading="lazy" decoding="async">
-            <figcaption class="photo-caption"><span>Guadalajara · Jalisco</span><span>01 / Ceremonia</span></figcaption>
           </figure>
           <div class="place-copy">
             <div class="place-kind">Ceremonia · Hora por confirmar</div>
@@ -284,7 +351,6 @@
         <article class="place reveal">
           <figure class="place-photo">
             <img src="assets/salon-exterior.webp" alt="Vista exterior del Salón Cuatro Estaciones en Quinta Real Guadalajara" width="1059" height="1347" loading="lazy" decoding="async">
-            <figcaption class="photo-caption"><span>Vista exterior</span><span>02 / Recepción</span></figcaption>
           </figure>
           <div class="place-copy">
             <div class="place-kind">Recepción · Hora por confirmar</div>
@@ -324,23 +390,25 @@
       <div class="wrap">
         <div class="gallery-heading reveal">
           <div><div class="eyebrow">Retratos y recuerdos</div><h2 id="gallery-title">Galería</h2></div>
-          <p>La portada se incluye como primer retrato. Sustituye las tarjetas vacías por imágenes autorizadas de la sesión.</p>
+          <p>Una foto autorizada de la festejada, una referencia claramente identificada y un espacio para agregar una imagen familiar.</p>
         </div>
-        <div class="gallery-grid">
-          <figure class="gallery-card reveal">
-            <img src="assets/quince-portada.webp" alt="Retrato de la quinceañera durante una sesión al aire libre" width="1028" height="1365" loading="lazy" decoding="async">
-            <figcaption>Retrato de la festejada</figcaption>
-          </figure>
-          <figure class="gallery-slot reveal">
-            <div class="slot-top"><span>02</span><span>Sesión</span></div>
-            <div class="slot-plus" aria-hidden="true">+</div>
-            <figcaption>Agregar fotografía<small>Reemplaza este espacio con una imagen autorizada.</small></figcaption>
-          </figure>
-          <figure class="gallery-slot reveal">
-            <div class="slot-top"><span>03</span><span>Recuerdo</span></div>
-            <div class="slot-plus" aria-hidden="true">+</div>
-            <figcaption>Agregar fotografía<small>Reemplaza este espacio con una imagen autorizada.</small></figcaption>
-          </figure>
+        <div class="gallery-preview reveal">
+          <div class="gallery-preview-stage" aria-hidden="true">
+            <figure class="gallery-preview-card gallery-preview-empty"><span class="preview-empty-symbol">+</span><span>Tu foto aquí</span></figure>
+            <figure class="gallery-preview-card gallery-preview-reference">
+              <img src="assets/quince-referencia-mexico.webp" alt="" width="1440" height="964" loading="lazy" decoding="async">
+              <figcaption>Referencia · baile de XV</figcaption>
+            </figure>
+            <figure class="gallery-preview-card gallery-preview-cover">
+              <img src="assets/quince-portada.webp" alt="" width="1028" height="1365" loading="lazy" decoding="async">
+              <figcaption>Retrato de la festejada</figcaption>
+            </figure>
+          </div>
+          <div class="gallery-preview-copy">
+            <div class="eyebrow">Un pequeño recorrido</div>
+            <p>Abre la galería inmersiva para recorrer las fotos, ampliar la imagen central y sustituir el espacio vacío por una foto autorizada de la familia.</p>
+            <button class="gallery-open-button" id="gallery-open" type="button" aria-haspopup="dialog" aria-controls="gallery-dialog">Ver más fotos <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -384,10 +452,48 @@
     </div>
     <div class="footer-credits">
       <p>Fotografía del Templo Expiatorio del Santísimo Sacramento: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA · ficha de la imagen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Imagen adaptada a WebP; la adaptación se comparte bajo la misma licencia.</p>
-      <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>. La imagen mostrada es una vista exterior.</p>
+      <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>.</p>
+      <p>Imagen de referencia para la galería: <a href="https://commons.wikimedia.org/wiki/File:Fiesta_de_quincea%C3%B1era_en_M%C3%A9xico.JPG" target="_blank" rel="noopener noreferrer">Yuritzi Ramírez, «Fiesta de quinceañera en México»</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. No corresponde a la festejada de esta plantilla. Cambios: reducción de dimensiones y conversión a WebP; la adaptación se comparte bajo la misma licencia.</p>
       <p class="footer-template">Plantilla editable · Completa los campos entre corchetes y confirma los datos antes de compartir.</p>
     </div>
   </footer>
+
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title" aria-describedby="gallery-dialog-description">
+    <div class="gallery-dialog-inner">
+      <header class="gallery-dialog-header">
+        <div><div class="gallery-dialog-kicker">XV años · Galería</div><h2 class="gallery-dialog-title" id="gallery-dialog-title">Un recuerdo en movimiento</h2></div>
+        <button class="gallery-close" id="gallery-close" type="button" aria-label="Cerrar galería">×</button>
+      </header>
+      <div class="gallery-stage-row">
+        <button class="gallery-control" id="gallery-prev" type="button" aria-label="Foto anterior" aria-keyshortcuts="ArrowLeft">‹</button>
+        <div class="carousel-stage" id="carousel-stage" role="region" aria-label="Galería de fotos de XV años" aria-roledescription="carrusel">
+          <button class="carousel-slide" type="button" data-gallery-slide aria-label="Retrato de la festejada" aria-roledescription="diapositiva">
+            <span class="carousel-paper"><img src="assets/quince-portada.webp" alt="Retrato de la quinceañera durante una sesión al aire libre" width="1028" height="1365" decoding="async"><span class="carousel-caption">Retrato de la festejada</span></span>
+          </button>
+          <button class="carousel-slide" type="button" data-gallery-slide aria-label="Imagen de referencia de un baile de XV; no corresponde a la festejada de esta plantilla" aria-roledescription="diapositiva">
+            <span class="carousel-paper"><img src="assets/quince-referencia-mexico.webp" alt="Imagen de referencia: una quinceañera durante un baile con chambelanes; no es la festejada de esta plantilla" width="1440" height="964" decoding="async"><span class="carousel-caption"><span>Imagen de referencia · no es la festejada</span><small>Yuritzi Ramírez · CC BY-SA 3.0</small></span></span>
+          </button>
+          <button class="carousel-slide" type="button" data-gallery-slide aria-label="Espacio reservado para añadir una foto autorizada de la familia" aria-roledescription="diapositiva">
+            <span class="carousel-paper"><span class="carousel-placeholder"><span class="placeholder-icon" aria-hidden="true">+</span><strong>Tu foto aquí</strong><small>Reemplaza esta tarjeta por una imagen autorizada.</small></span><span class="carousel-caption">Espacio para una foto familiar</span></span>
+          </button>
+        </div>
+        <button class="gallery-control" id="gallery-next" type="button" aria-label="Foto siguiente" aria-keyshortcuts="ArrowRight">›</button>
+      </div>
+      <footer class="gallery-dialog-footer">
+        <div class="gallery-count" role="status" aria-live="polite"><span id="carousel-current">01</span><span aria-hidden="true"> / </span><span id="carousel-total">03</span></div>
+        <div class="gallery-progress" id="gallery-progress" role="progressbar" aria-label="Progreso de la galería" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span id="gallery-progress-bar"></span></div>
+        <p class="gallery-help" id="gallery-dialog-description">Desliza o usa ← → · toca la tarjeta central para ampliar · Esc para cerrar</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <div class="photo-dialog-shell">
+      <h2 class="visually-hidden" id="photo-dialog-title">Fotografía ampliada</h2>
+      <button class="photo-close" id="photo-close" type="button" aria-label="Cerrar foto ampliada">×</button>
+      <img id="photo-viewer-image" alt="">
+    </div>
+  </dialog>
 
   <script>
     (() => {
@@ -424,6 +530,161 @@
         event.preventDefault();
         status.textContent = 'Esta maqueta no envía ni guarda respuestas.';
       });
+
+      const galleryOpenButton = document.getElementById('gallery-open');
+      const galleryDialog = document.getElementById('gallery-dialog');
+      const galleryCloseButton = document.getElementById('gallery-close');
+      const galleryStage = document.getElementById('carousel-stage');
+      const gallerySlides = Array.from(document.querySelectorAll('[data-gallery-slide]'));
+      const galleryCurrent = document.getElementById('carousel-current');
+      const galleryTotal = document.getElementById('carousel-total');
+      const galleryProgress = document.getElementById('gallery-progress');
+      const galleryProgressBar = document.getElementById('gallery-progress-bar');
+      const photoDialog = document.getElementById('photo-dialog');
+      const photoCloseButton = document.getElementById('photo-close');
+      const photoViewerImage = document.getElementById('photo-viewer-image');
+      const galleryMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let galleryReducedMotion = galleryMotionQuery.matches;
+      let activeSlideIndex = 0;
+      let autoRotateTimer = 0;
+      let pointerStart = null;
+      let suppressSlideClick = false;
+
+      galleryTotal.textContent = String(gallerySlides.length).padStart(2, '0');
+      galleryProgress.setAttribute('aria-valuemax', String(gallerySlides.length));
+
+      function renderGallery(focusActive = false) {
+        const wasSlideFocused = document.activeElement && document.activeElement.hasAttribute('data-gallery-slide');
+        const offsetLimit = gallerySlides.length / 2;
+        const shift = Math.min(window.innerWidth * (window.innerWidth <= 760 ? .28 : .24), window.innerWidth <= 760 ? 136 : 310);
+        gallerySlides.forEach((slide, index) => {
+          let offset = (index - activeSlideIndex + gallerySlides.length) % gallerySlides.length;
+          if (offset > offsetLimit) offset -= gallerySlides.length;
+          const distance = Math.abs(offset);
+          const visible = !galleryReducedMotion || index === activeSlideIndex;
+          slide.classList.toggle('is-active', index === activeSlideIndex);
+          slide.classList.toggle('is-visible', visible);
+          slide.setAttribute('aria-hidden', String(!visible));
+          slide.setAttribute('aria-current', String(index === activeSlideIndex));
+          slide.tabIndex = index === activeSlideIndex ? 0 : -1;
+          slide.style.setProperty('--shift', `${offset * shift}px`);
+          slide.style.setProperty('--depth', `${distance === 0 ? 0 : -110 * distance}px`);
+          slide.style.setProperty('--rotation', `${offset * -17}deg`);
+          slide.style.setProperty('--scale', String(1 - distance * .13));
+          slide.style.opacity = visible ? (index === activeSlideIndex ? '1' : '.72') : '0';
+          slide.style.filter = index === activeSlideIndex || galleryReducedMotion ? 'none' : 'blur(1.2px) saturate(.88)';
+          slide.style.zIndex = String(10 - distance);
+          slide.style.pointerEvents = visible ? 'auto' : 'none';
+        });
+        galleryCurrent.textContent = String(activeSlideIndex + 1).padStart(2, '0');
+        galleryProgressBar.style.width = `${((activeSlideIndex + 1) / gallerySlides.length) * 100}%`;
+        galleryProgress.setAttribute('aria-valuenow', String(activeSlideIndex + 1));
+        if (focusActive || wasSlideFocused) gallerySlides[activeSlideIndex].focus({ preventScroll: true });
+      }
+
+      function stopAutoRotate() {
+        window.clearTimeout(autoRotateTimer);
+        autoRotateTimer = 0;
+      }
+
+      function scheduleAutoRotate() {
+        stopAutoRotate();
+        const keyboardHasCarouselFocus = galleryDialog.querySelector('.gallery-stage-row :focus-visible');
+        if (!galleryDialog.open || photoDialog.open || document.hidden || galleryReducedMotion || keyboardHasCarouselFocus) return;
+        autoRotateTimer = window.setTimeout(() => {
+          activeSlideIndex = (activeSlideIndex + 1) % gallerySlides.length;
+          renderGallery();
+          scheduleAutoRotate();
+        }, 6500);
+      }
+
+      function moveGallery(step) {
+        activeSlideIndex = (activeSlideIndex + step + gallerySlides.length) % gallerySlides.length;
+        renderGallery();
+        scheduleAutoRotate();
+      }
+
+      galleryOpenButton.addEventListener('click', () => {
+        renderGallery();
+        galleryDialog.showModal();
+        galleryCloseButton.focus({ preventScroll: true });
+        scheduleAutoRotate();
+      });
+      galleryCloseButton.addEventListener('click', () => galleryDialog.close());
+      galleryDialog.addEventListener('close', () => {
+        stopAutoRotate();
+        galleryOpenButton.focus({ preventScroll: true });
+      });
+      galleryDialog.addEventListener('click', event => {
+        if (event.target === galleryDialog) galleryDialog.close();
+      });
+      document.getElementById('gallery-prev').addEventListener('click', () => moveGallery(-1));
+      document.getElementById('gallery-next').addEventListener('click', () => moveGallery(1));
+
+      galleryDialog.addEventListener('keydown', event => {
+        if (!galleryDialog.open || photoDialog.open) return;
+        if (event.key === 'ArrowLeft') { event.preventDefault(); moveGallery(-1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); moveGallery(1); }
+      });
+      galleryStage.addEventListener('focusin', stopAutoRotate);
+      galleryStage.addEventListener('focusout', () => window.setTimeout(scheduleAutoRotate, 0));
+
+      gallerySlides.forEach((slide, index) => {
+        slide.addEventListener('click', () => {
+          if (suppressSlideClick) { suppressSlideClick = false; return; }
+          if (index !== activeSlideIndex) {
+            activeSlideIndex = index;
+            renderGallery(true);
+            scheduleAutoRotate();
+            return;
+          }
+          const image = slide.querySelector('img');
+          if (!image) return;
+          stopAutoRotate();
+          photoViewerImage.src = image.currentSrc || image.src;
+          photoViewerImage.alt = image.alt;
+          photoDialog.showModal();
+          photoCloseButton.focus({ preventScroll: true });
+        });
+      });
+
+      galleryStage.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        pointerStart = { x: event.clientX, y: event.clientY };
+      });
+      galleryStage.addEventListener('pointerup', event => {
+        if (!pointerStart) return;
+        const dx = event.clientX - pointerStart.x;
+        const dy = event.clientY - pointerStart.y;
+        pointerStart = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          suppressSlideClick = true;
+          moveGallery(dx < 0 ? 1 : -1);
+          window.setTimeout(() => { suppressSlideClick = false; }, 450);
+        }
+      });
+      galleryStage.addEventListener('pointercancel', () => { pointerStart = null; });
+
+      photoCloseButton.addEventListener('click', () => photoDialog.close());
+      photoDialog.addEventListener('click', event => {
+        if (event.target === photoDialog) photoDialog.close();
+      });
+      photoDialog.addEventListener('close', () => {
+        photoViewerImage.removeAttribute('src');
+        scheduleAutoRotate();
+      });
+
+      window.addEventListener('resize', () => renderGallery(), { passive: true });
+      document.addEventListener('visibilitychange', () => document.hidden ? stopAutoRotate() : scheduleAutoRotate());
+      const updateGalleryMotion = event => {
+        galleryReducedMotion = event.matches;
+        renderGallery();
+        if (galleryReducedMotion) stopAutoRotate();
+        else scheduleAutoRotate();
+      };
+      if (galleryMotionQuery.addEventListener) galleryMotionQuery.addEventListener('change', updateGalleryMotion);
+      else galleryMotionQuery.addListener(updateGalleryMotion);
+      renderGallery();
     })();
   </script>
 </body>
