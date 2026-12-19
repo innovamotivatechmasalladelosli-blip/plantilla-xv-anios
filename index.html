@@ -105,15 +105,14 @@
     .gallery-heading h2 { margin-bottom: 0; }
     .gallery-heading p { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; }
     .gallery-preview { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(230px, .75fr); align-items: center; gap: clamp(24px, 5vw, 66px); padding: clamp(20px, 3.5vw, 40px); border: 1px solid var(--line); background: linear-gradient(135deg, #fbf9f5, #eee9df); }
-    .gallery-preview-stage { position: relative; min-height: clamp(290px, 35vw, 430px); perspective: 1200px; transform-style: preserve-3d; }
-    .gallery-preview-card { position: absolute; top: 50%; left: 50%; width: clamp(190px, 24vw, 280px); aspect-ratio: 3 / 4; margin: 0; padding: 9px 9px 39px; border: 1px solid rgba(217,210,199,.9); background: #fff; box-shadow: 0 24px 58px rgba(39,34,27,.16), 0 5px 16px rgba(39,34,27,.09); transform-style: preserve-3d; animation: photo-suspend 7.4s ease-in-out infinite; }
+    .gallery-preview-stage { position: relative; min-height: clamp(360px, 39vw, 470px); perspective: 1200px; transform-style: preserve-3d; }
+    .gallery-preview-card { position: absolute; top: 50%; left: 50%; width: clamp(220px, 27vw, 320px); aspect-ratio: 3 / 4; margin: 0; padding: 9px 9px 14px; border: 1px solid rgba(217,210,199,.9); background: #fff; box-shadow: 0 24px 58px rgba(39,34,27,.16), 0 5px 16px rgba(39,34,27,.09); transform-style: preserve-3d; animation: photo-suspend 7.4s ease-in-out infinite; }
     .gallery-preview-card img { width: 100%; height: 100%; background: var(--ivory); object-fit: contain; }
     .gallery-preview-card figcaption { display: grid; place-items: center; min-height: 36px; padding: 4px 5px; color: var(--muted); font-size: 8px; letter-spacing: .07em; text-align: center; }
-    .gallery-preview-cover { transform: translate3d(-43%, -50%, 50px) rotateY(5deg) rotateZ(-3deg); }
-    .gallery-preview-reference { transform: translate3d(38%, -50%, -100px) rotateY(-19deg) rotateZ(8deg); animation-delay: -2.1s; }
-    .gallery-preview-empty { display: grid; place-content: center; gap: 8px; color: var(--muted); text-align: center; transform: translate3d(-72%, -49%, -175px) rotateY(24deg) rotateZ(-9deg); background: linear-gradient(145deg, #f8f6f0, #ece7dd); animation-delay: -4s; }
-    .preview-empty-symbol { display: grid; place-items: center; width: 42px; height: 42px; margin-inline: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 24px/1 var(--sans); }
-    .gallery-preview-empty span:last-child { font: 14px/1.2 var(--serif); color: var(--ink); }
+    .gallery-preview-cover { z-index: 2; transform: translate3d(-50%, -50%, 42px); }
+    .gallery-preview-reference { z-index: 1; transform: translate3d(15%, -50%, -60px); animation-delay: -2.1s; }
+    .gallery-preview-family { top: auto; left: 4%; bottom: 18px; z-index: 3; display: grid; place-items: center; width: clamp(112px, 13vw, 144px); aspect-ratio: auto; min-height: 54px; padding: 9px 12px; background: rgba(255,254,250,.94); backdrop-filter: blur(12px); transform: translateZ(90px); animation-delay: -4.2s; }
+    .gallery-preview-family figcaption { min-height: 0; padding: 0; color: var(--muted); font: 400 14px/1.2 var(--serif); letter-spacing: 0; }
     .gallery-preview-copy { max-width: 360px; }
     .gallery-preview-copy p { margin: 12px 0 22px; color: var(--muted); font-size: 13px; }
     .gallery-open-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-size: 9px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, background .2s ease; }
@@ -134,17 +133,16 @@
     .carousel-stage { position: relative; width: 100%; height: min(73vh, 800px); height: min(73dvh, 800px); perspective: 1600px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
     .carousel-slide { position: absolute; top: 50%; left: 50%; display: block; width: min(38vw, 440px); aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; opacity: 0; visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.72,.18,1), opacity .6s ease, filter .6s ease, visibility .6s ease; }
     .carousel-slide.is-visible { visibility: visible; }
-    .carousel-slide.is-active { cursor: zoom-in; }
+    .carousel-slide.is-active:not(.text-only-slide) { cursor: zoom-in; }
+    .carousel-slide.text-only-slide { cursor: default; }
     .carousel-paper { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) minmax(58px, auto); width: 100%; height: 100%; padding: 10px 10px 0; overflow: hidden; border: 1px solid rgba(217,210,199,.8); border-radius: 4px; background: #fff; box-shadow: 0 30px 90px rgba(39,34,27,.16), 0 6px 20px rgba(39,34,27,.1); transform: translateZ(18px); animation: photo-suspend 7.6s ease-in-out infinite; }
     .carousel-slide:nth-child(2) .carousel-paper { animation-delay: -2.1s; }
     .carousel-slide:nth-child(3) .carousel-paper { animation-delay: -4.2s; }
     .carousel-paper > img { width: 100%; height: 100%; min-height: 0; background: #f0ede7; object-fit: contain; }
     .carousel-caption { display: grid; align-content: center; gap: 3px; min-height: 58px; padding: 5px 7px; color: var(--ink); font: 15px/1.15 var(--serif); text-align: center; }
     .carousel-caption small { color: var(--muted); font: 9px/1.35 var(--sans); }
-    .carousel-placeholder { display: grid; place-content: center; gap: 13px; width: 100%; height: 100%; background: linear-gradient(145deg, #f6f3ec, #e8e2d7); text-align: center; }
-    .placeholder-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-inline: auto; border: 1px solid #bdb4a6; border-radius: 50%; color: var(--bronze); font: 300 30px/1 var(--sans); }
-    .carousel-placeholder strong { color: var(--ink); font: 400 21px/1.15 var(--serif); }
-    .carousel-placeholder small { color: var(--muted); font: 11px/1.5 var(--sans); }
+    .family-text-paper { grid-template-rows: 1fr; place-items: center; padding: 12px; background: linear-gradient(145deg, #faf8f3, #ece7df); }
+    .family-text-label { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font: 400 clamp(21px, 3vw, 29px)/1.2 var(--serif); text-align: center; }
     .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: clamp(12px, 3vw, 28px); width: min(100%, 980px); margin: 0 auto; }
     .gallery-count { color: var(--ink); font: 17px/1 var(--serif); white-space: nowrap; }
     .gallery-progress { height: 2px; overflow: hidden; background: rgba(28,26,24,.14); }
@@ -229,11 +227,11 @@
       .gallery-heading { display: block; }
       .gallery-heading p { margin-top: 10px; }
       .gallery-preview { grid-template-columns: 1fr; gap: 8px; padding: 15px; }
-      .gallery-preview-stage { min-height: 300px; }
-      .gallery-preview-card { width: clamp(170px, 52vw, 220px); }
-      .gallery-preview-cover { transform: translate3d(-35%, -50%, 50px) rotateY(5deg) rotateZ(-3deg); }
-      .gallery-preview-reference { transform: translate3d(28%, -50%, -100px) rotateY(-19deg) rotateZ(8deg); }
-      .gallery-preview-empty { transform: translate3d(-68%, -49%, -175px) rotateY(24deg) rotateZ(-9deg); }
+      .gallery-preview-stage { min-height: 370px; }
+      .gallery-preview-card { width: clamp(230px, 65vw, 270px); }
+      .gallery-preview-cover { transform: translate3d(-50%, -50%, 42px); }
+      .gallery-preview-reference { transform: translate3d(15%, -50%, -60px); }
+      .gallery-preview-family { left: 10px; bottom: 14px; width: 110px; }
       .gallery-preview-copy { max-width: none; text-align: center; }
       .gallery-open-button { width: min(100%, 360px); }
       .gallery-dialog-inner { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
@@ -390,15 +388,15 @@
       <div class="wrap">
         <div class="gallery-heading reveal">
           <div><div class="eyebrow">Retratos y recuerdos</div><h2 id="gallery-title">Galería</h2></div>
-          <p>Una foto autorizada de la festejada, una referencia claramente identificada y un espacio para agregar una imagen familiar.</p>
+          <p>Retratos de la festejada y una imagen de referencia, reunidos en una galería inmersiva.</p>
         </div>
         <div class="gallery-preview reveal">
           <div class="gallery-preview-stage" aria-hidden="true">
-            <figure class="gallery-preview-card gallery-preview-empty"><span class="preview-empty-symbol">+</span><span>Tu foto aquí</span></figure>
             <figure class="gallery-preview-card gallery-preview-reference">
               <img src="assets/quince-referencia-mexico.webp" alt="" width="1440" height="964" loading="lazy" decoding="async">
               <figcaption>Referencia · baile de XV</figcaption>
             </figure>
+            <figure class="gallery-preview-card gallery-preview-family"><figcaption>Foto familiar</figcaption></figure>
             <figure class="gallery-preview-card gallery-preview-cover">
               <img src="assets/quince-portada.webp" alt="" width="1028" height="1365" loading="lazy" decoding="async">
               <figcaption>Retrato de la festejada</figcaption>
@@ -406,7 +404,7 @@
           </div>
           <div class="gallery-preview-copy">
             <div class="eyebrow">Un pequeño recorrido</div>
-            <p>Abre la galería inmersiva para recorrer las fotos, ampliar la imagen central y sustituir el espacio vacío por una foto autorizada de la familia.</p>
+            <p>Explora las fotografías en una experiencia inmersiva y amplía la imagen central para verla en detalle.</p>
             <button class="gallery-open-button" id="gallery-open" type="button" aria-haspopup="dialog" aria-controls="gallery-dialog">Ver más fotos <span aria-hidden="true">↗</span></button>
           </div>
         </div>
@@ -473,8 +471,8 @@
           <button class="carousel-slide" type="button" data-gallery-slide aria-label="Imagen de referencia de un baile de XV; no corresponde a la festejada de esta plantilla" aria-roledescription="diapositiva">
             <span class="carousel-paper"><img src="assets/quince-referencia-mexico.webp" alt="Imagen de referencia: una quinceañera durante un baile con chambelanes; no es la festejada de esta plantilla" width="1440" height="964" decoding="async"><span class="carousel-caption"><span>Imagen de referencia · no es la festejada</span><small>Yuritzi Ramírez · CC BY-SA 3.0</small></span></span>
           </button>
-          <button class="carousel-slide" type="button" data-gallery-slide aria-label="Espacio reservado para añadir una foto autorizada de la familia" aria-roledescription="diapositiva">
-            <span class="carousel-paper"><span class="carousel-placeholder"><span class="placeholder-icon" aria-hidden="true">+</span><strong>Tu foto aquí</strong><small>Reemplaza esta tarjeta por una imagen autorizada.</small></span><span class="carousel-caption">Espacio para una foto familiar</span></span>
+          <button class="carousel-slide text-only-slide" type="button" data-gallery-slide aria-label="Foto familiar" aria-roledescription="diapositiva">
+            <span class="carousel-paper family-text-paper"><span class="family-text-label">Foto familiar</span></span>
           </button>
         </div>
         <button class="gallery-control" id="gallery-next" type="button" aria-label="Foto siguiente" aria-keyshortcuts="ArrowRight">›</button>
