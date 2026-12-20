@@ -564,6 +564,12 @@
     if (config.meta && Object.keys(config.meta).length > 0) {
       out.meta = config.meta;
     }
+    if (config.rsvp && Object.keys(config.rsvp).length > 0) {
+      out.rsvp = config.rsvp;
+    }
+    if (config.layout && Object.keys(config.layout).length > 0) {
+      out.layout = config.layout;
+    }
     return out;
   }
 

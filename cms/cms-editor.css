@@ -1,6 +1,5 @@
 /* ============================================================================
-   CMS-EDITOR.CSS — INTERFAZ AISLADA DEL EDITOR VISUAL EN TIEMPO REAL
-   Estética dark-glass inspirada en EditorToolbar / ColorWheelPicker / EditableBlock
+   CMS-EDITOR.CSS v2 — ESTUDIO VISUAL COMPLETO Y SENCILLO EN TIEMPO REAL
    ============================================================================ */
 
 body.cms-edit-active [data-cms-id] {
@@ -9,7 +8,7 @@ body.cms-edit-active [data-cms-id] {
 }
 
 body.cms-edit-active [data-cms-id]:hover {
-  outline: 1.5px dashed rgba(16, 185, 129, 0.75);
+  outline: 1.5px dashed rgba(16, 185, 129, 0.78);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -18,7 +17,7 @@ body.cms-edit-active [data-cms-id].cms-selected {
   outline: 2px solid #10b981 !important;
   outline-offset: 4px;
   border-radius: 6px;
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.2);
 }
 
 body.cms-edit-active [data-cms-hidden="true"] {
@@ -26,7 +25,6 @@ body.cms-edit-active [data-cms-hidden="true"] {
   outline: 1.5px dashed rgba(245, 158, 11, 0.7);
 }
 
-/* Base reset for editor UI elements only */
 [data-editor-ui="true"],
 [data-editor-ui="true"] * {
   box-sizing: border-box;
@@ -38,8 +36,8 @@ body.cms-edit-active [data-cms-hidden="true"] {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(9, 9, 11, 0.72);
-  backdrop-filter: blur(12px);
+  background: rgba(9, 9, 11, 0.76);
+  backdrop-filter: blur(14px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -48,11 +46,11 @@ body.cms-edit-active [data-cms-hidden="true"] {
 .cms-pin-card {
   width: min(360px, 100%);
   background: #0e0e11;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 24px;
   padding: 24px;
   color: #f4f4f5;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
 }
 
 .cms-pin-card h3 {
@@ -72,12 +70,12 @@ body.cms-edit-active [data-cms-hidden="true"] {
 .cms-pin-input {
   width: 100%;
   background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
   padding: 11px 14px;
   color: #fff;
   font-size: 15px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-align: center;
   outline: none;
 }
@@ -102,23 +100,23 @@ body.cms-edit-active [data-cms-hidden="true"] {
 /* Floating Re-open Pill */
 .cms-ed-fab {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 18px;
+  right: 18px;
   z-index: 99990;
   display: flex;
   gap: 8px;
 }
 
 .cms-ed-fab button {
-  padding: 10px 16px;
+  padding: 11px 17px;
   border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.55);
   background: #059669;
   color: #fff;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -131,17 +129,17 @@ body.cms-edit-active [data-cms-hidden="true"] {
 /* Right Floating Dock Sidebar */
 .cms-ed-sidebar {
   position: fixed;
-  top: 12px;
-  right: 12px;
-  bottom: 12px;
-  width: 340px;
-  max-width: calc(100vw - 24px);
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: 368px;
+  max-width: calc(100vw - 20px);
   z-index: 99990;
-  background: rgba(12, 12, 15, 0.96);
-  backdrop-filter: blur(22px);
+  background: rgba(11, 11, 14, 0.97);
+  backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  border-radius: 22px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
   color: #f4f4f5;
   display: flex;
   flex-direction: column;
@@ -149,7 +147,7 @@ body.cms-edit-active [data-cms-hidden="true"] {
 }
 
 .cms-ed-header {
-  padding: 13px 15px;
+  padding: 12px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
@@ -198,34 +196,42 @@ body.cms-edit-active [data-cms-hidden="true"] {
 }
 
 .cms-ed-iconbtn:disabled {
-  opacity: 0.3;
+  opacity: 0.28;
   cursor: not-allowed;
 }
 
 .cms-ed-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 3px;
-  padding: 7px 8px;
-  background: rgba(0, 0, 0, 0.42);
+  padding: 6px 7px;
+  background: rgba(0, 0, 0, 0.45);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cms-ed-tab {
   border: 0;
   border-radius: 10px;
-  padding: 7px 3px;
+  padding: 6px 2px;
   background: transparent;
   color: #a1a1aa;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.cms-ed-tab span.ico {
+  font-size: 13px;
 }
 
 .cms-ed-tab:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   color: #fff;
 }
 
@@ -237,10 +243,10 @@ body.cms-edit-active [data-cms-hidden="true"] {
 .cms-ed-body {
   flex: 1;
   overflow-y: auto;
-  padding: 14px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .cms-ed-body::-webkit-scrollbar {
@@ -255,10 +261,17 @@ body.cms-edit-active [data-cms-hidden="true"] {
   display: block;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #a1a1aa;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
+}
+
+.cms-ed-help {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  color: #71717a;
+  line-height: 1.4;
 }
 
 .cms-ed-input,
@@ -296,14 +309,15 @@ body.cms-edit-active [data-cms-hidden="true"] {
   background: rgba(255, 255, 255, 0.06);
   color: #e4e4e7;
   border-radius: 11px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .cms-ed-btn:hover:not(:disabled) {
@@ -337,15 +351,105 @@ body.cms-edit-active [data-cms-hidden="true"] {
   color: #fff;
 }
 
+.cms-dirty-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  display: inline-block;
+  box-shadow: 0 0 8px #fbbf24;
+}
+
+/* Toggle Switch */
+.cms-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.cms-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+
+.cms-switch.on {
+  background: #10b981;
+}
+
+.cms-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+}
+
+.cms-switch.on::after {
+  transform: translateX(16px);
+}
+
+/* Theme Preset Grid */
+.cms-preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.cms-preset-btn {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 8px 9px;
+  color: #e4e4e7;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cms-preset-btn:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.cms-preset-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.cms-preset-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
 /* ColorWheelPicker */
 .cms-cw-box {
   background: #111114;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 11px;
+  border-radius: 15px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .cms-cw-head {
@@ -412,7 +516,7 @@ body.cms-edit-active [data-cms-hidden="true"] {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 5px;
-  padding-top: 8px;
+  padding-top: 7px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -440,21 +544,29 @@ body.cms-edit-active [data-cms-hidden="true"] {
 
 /* Cards inside Sidebar */
 .cms-ed-card {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.46);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  padding: 10px 11px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .cms-ed-sec-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 9px 10px;
+  gap: 7px;
+  padding: 8px 9px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.48);
+  background: rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cms-ed-sec-item.is-hidden {
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .cms-ed-pill {
@@ -462,18 +574,22 @@ body.cms-edit-active [data-cms-hidden="true"] {
   font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: #34d399;
+}
+
+.cms-ed-pill-muted {
+  color: #a1a1aa;
 }
 
 /* Sidebar Footer */
 .cms-ed-footer {
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.46);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .cms-ed-footer-row {
@@ -632,6 +748,8 @@ body.cms-edit-active [data-cms-hidden="true"] {
   font-weight: 600;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
   pointer-events: none;
+  max-width: calc(100vw - 32px);
+  text-align: center;
 }
 
 /* Storage Bar */
@@ -641,11 +759,24 @@ body.cms-edit-active [data-cms-hidden="true"] {
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.1);
   overflow: hidden;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .cms-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, #10b981, #34d399);
   border-radius: 99px;
+}
+
+/* Mobile-friendly drawer adjustments */
+@media (max-width: 640px) {
+  .cms-ed-sidebar {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: 62vh;
+    border-radius: 20px;
+  }
 }
